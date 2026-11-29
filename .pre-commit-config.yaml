@@ -15,7 +15,7 @@ repos:
       - id: fix-byte-order-marker
       - id: mixed-line-ending
   - repo: https://github.com/kahnwong/pre-commit
-    rev: "e4f4ade"
+    rev: "42b2138"
     hooks:
       - id: shellcheck
       - id: shfmt
@@ -23,5 +23,6 @@ repos:
       - id: statix
       - id: deadnix
       - id: rumdl
-      # - id: kingfisher
+      - id: kingfisher
       - id: mdsf
+      - id: oxfmt
