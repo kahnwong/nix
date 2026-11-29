@@ -11,7 +11,7 @@ lsblk -o NAME,TYPE,FSTYPE,MOUNTPOINT
 nvme0n1                     disk
 └─nvme0n1p3                 part  crypto_LUKS
 └─dm_crypt-0              crypt LVM2_member
-````
+```
 
 Then run:
 

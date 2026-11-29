@@ -24,12 +24,12 @@
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "One Dark",
+    "dark": "One Dark"
   },
   "terminal": {
     "shell": {
-      "program": "fish",
-    },
+      "program": "fish"
+    }
   },
   "auto_install_extensions": {
     "basher": true,
@@ -47,6 +47,6 @@
     "terraform": true,
     "toml": true,
     "vue": true,
-    "wakatime": true,
-  },
+    "wakatime": true
+  }
 }
