@@ -40,3 +40,12 @@ function temp-workspace
     mkdir -p $path
     cd $path
 end
+
+# pi sandbox
+function pi-sandbox
+    set path /tmp/scratch
+    mkdir -p $path
+    cd $path
+
+    pi "/sandbox create a new sandbox"
+end
