@@ -48,5 +48,13 @@
     "toml": true,
     "vue": true,
     "wakatime": true
+  },
+  "lsp": {
+    "wakatime": {
+      "binary": {
+        "path": "/home/kahnwong/.local/share/zed/extensions/work/wakatime/wakatime-ls-v0.1.10/wakatime-ls",
+        "arguments": ["--wakatime-cli", "/home/kahnwong/.nix-profile/bin/wakatime-cli"]
+      }
+    }
   }
 }
