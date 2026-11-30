@@ -63,7 +63,3 @@ cp ./programs/pi/notify-done.ts ~/.pi/agent/extensions/
 # ask
 mkdir -p ~/.config/ask
 sops -d ./programs/ask/config.sops.yaml >~/.config/ask/config.yaml
-
-# qoder
-mkdir -p ~/.qoder
-sops -d ./programs/qoder/settings.sops.json >~/.qoder/settings.json
