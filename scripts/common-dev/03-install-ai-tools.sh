@@ -14,6 +14,7 @@ pi install npm:@pi-spice/prefer-modern-cli
 pi install npm:context-mode
 pi install npm:pi-mcp-adapter
 pi install npm:pi-web-access
+pi update --extensions
 
 # tools
 curl -fsSL https://install.microsandbox.dev | sh
