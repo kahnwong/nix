@@ -4,7 +4,6 @@
 curl -fsSL https://antigravity.google/cli/install.sh | bash
 curl -fsSL https://cli.kiro.dev/install | bash
 curl -fsSL https://pi.dev/install.sh | sh
-curl -fsSL https://qoder.com/install | bash
 
 ### pi plugins
 curl -fsSL https://hypabolic.github.io/Hypa/install.sh | sh
