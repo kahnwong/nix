@@ -96,7 +96,6 @@ sudo ubi --project kahnwong/swissknife --in /usr/local/bin/            # use thi
 if [[ $(uname -s) == 'Linux' ]]; then
 	ubi --project pythops/oryx --in ~/.local/bin/
 	sudo ubi --project hengyoush/kyanos --in /usr/local/bin/
-	sudo ubi --project murat-cileli/clyp --in /usr/local/bin/
 
 	# garmin connect sdk
 	curl -Ls https://raw.githubusercontent.com/pcolby/connectiq-sdk-manager/main/install.sh | bash -r

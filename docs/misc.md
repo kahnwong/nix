@@ -20,10 +20,6 @@ gsettings set org.gnome.software allow-updates false
 
 ## Apps
 
-### Clyp
-
-Clear with `rm ~/.local/share/bio.murat.clyp/clyp.db`. Need to run once in a while.
-
 ### Ntfyr
 
 - Set to start in background
