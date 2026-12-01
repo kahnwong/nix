@@ -7,11 +7,12 @@ curl -fsSL https://pi.dev/install.sh | sh
 
 ### pi plugins
 curl -fsSL https://hypabolic.github.io/Hypa/install.sh | sh
+pi install git:github.com/DietrichGebert/ponytail
+pi install npm:context-mode
 pi install npm:@hypabolic/pi-hypa
 pi install npm:@juicesharp/rpiv-ask-user-question
 pi install npm:@juicesharp/rpiv-todo
 pi install npm:@pi-spice/prefer-modern-cli
-pi install npm:context-mode
 pi install npm:pi-web-access
 pi update --extensions
 
