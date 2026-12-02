@@ -141,7 +141,6 @@ alias c="gcal-tui"
 alias ci="config-init"
 alias h="habit-tracker"
 alias sk="swissknife"
-alias sm="article-summarizer"
 alias ts="timesheet"
 alias u="umamit"
 

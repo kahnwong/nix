@@ -2,7 +2,6 @@
 set -euo pipefail
 
 GO_PACKAGES=(
-	kahnwong/article-summarizer
 	kahnwong/config-init
 	kahnwong/erp
 	kahnwong/habit-tracker
