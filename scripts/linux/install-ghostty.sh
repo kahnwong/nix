@@ -4,11 +4,14 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
+	if [ "$ID" = "ubuntu" ]; then
 		# <https://github.com/mkasberg/ghostty-ubuntu>
 		sudo add-apt-repository ppa:mkasberg/ghostty-ubuntu
 		sudo apt update
 		sudo apt install ghostty -y
+
+	elif [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
+		/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/mkasberg/ghostty-ubuntu/HEAD/install.sh)"
 
 	elif [ "$ID" = "fedora-asahi-remix" ]; then
 		sudo dnf copr enable scottames/ghostty
