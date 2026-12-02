@@ -4,13 +4,13 @@
 if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
-	if [ "$ID" = "ubuntu" ]; then
+	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
 		sudo apt-get update
 		sudo apt-get install -y curl unzip fontconfig fonts-thai-tlwg
 	elif [ "$ID" = "fedora" ]; then
 		sudo dnf install -y curl unzip fontconfig thai-scalable-fonts
 	else
-		printf 'Unsupported OS: %s. Expected ubuntu or fedora.\n' "$ID" >&2
+		printf 'Unsupported OS: %s. Expected ubuntu, debian or fedora.\n' "$ID" >&2
 		exit 1
 	fi
 fi

@@ -4,7 +4,7 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ]; then
+	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
 		wget -q -O- https://raw.githubusercontent.com/bankjaneo/caprine/facebook-migrate/packages/deb/addRepo.sh | sudo bash
 
 	elif [ "$ID" = "fedora-asahi-remix" ]; then

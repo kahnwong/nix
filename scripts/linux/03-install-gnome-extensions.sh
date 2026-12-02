@@ -5,7 +5,7 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ]; then
+	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
 		sudo apt install -y gnome-browser-connector gnome-shell-extension-manager
 	elif [ "$ID" = "fedora-asahi-remix" ]; then
 		sudo dnf install -y gnome-browser-connector gnome-shell-extension-manager

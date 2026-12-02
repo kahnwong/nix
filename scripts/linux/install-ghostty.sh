@@ -4,7 +4,7 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ]; then
+	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
 		# <https://github.com/mkasberg/ghostty-ubuntu>
 		sudo add-apt-repository ppa:mkasberg/ghostty-ubuntu
 		sudo apt update
