@@ -18,6 +18,7 @@
 
   home.packages = with pkgs; [
     caddy
+    direnv
     go_1_27
     zola
   ];
