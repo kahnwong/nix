@@ -5,10 +5,16 @@ if [ -f /etc/os-release ]; then
 	source /etc/os-release
 
 	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-		sudo add-apt-repository ppa:linrunner/tlp
+		if [ "$ID" = "ubuntu" ]; then
+			sudo add-apt-repository ppa:linrunner/tlp
+		fi
 		sudo apt update
 
-		sudo apt install cpufrequtils tlp tlp-pd tlp-rdw -y
+		if [ "$ID" = "ubuntu" ]; then
+			sudo apt install cpufrequtils tlp tlp-pd tlp-rdw -y
+		else
+			sudo apt install tlp -y
+		fi
 
 		case "$(uname -n)" in
 		redfin | inu | ika)
@@ -16,7 +22,9 @@ if [ -f /etc/os-release ]; then
 			;;
 		esac
 
-		sudo systemctl enable --now tlp-pd.service
+		if [ "$ID" = "ubuntu" ]; then
+			sudo systemctl enable --now tlp-pd.service
+		fi
 		sudo tlp start
 	fi
 fi
