@@ -23,7 +23,7 @@ if [[ $(uname -s) == 'Linux' ]]; then
 		# shellcheck disable=SC1091
 		source /etc/os-release
 
-		if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
+		if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
 			sudo apt-get install make curl wget ntfs-3g python3.14-venv \
 				-y
 

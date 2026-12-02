@@ -4,7 +4,7 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ]; then
+	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
 
 		# <https://docs.docker.com/engine/install/ubuntu/>
 
