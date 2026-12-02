@@ -9,7 +9,7 @@ elif [[ $(uname -s) == 'Linux' ]]; then
 	steelhead)
 		config="main-arm"
 		;;
-	lite)
+	ika)
 		config="lite"
 		;;
 	demo)
