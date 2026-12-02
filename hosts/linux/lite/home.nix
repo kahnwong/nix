@@ -1,0 +1,24 @@
+{
+  pkgs,
+  ...
+}:
+{
+  imports = [
+    ../../../programs/fish/fish-generic.nix
+    ../../../programs/helix/helix.nix
+    ../../../programs/pgconn/pgconn.nix
+    ../../../programs/repo-switcher/repo-switcher.nix
+    ../../../programs/scripts/scripts.nix
+    ../../../programs/terraform/terraform.nix
+    ../../../programs/zed/zed.nix
+    ../../apps.nix
+    ../../common-linux-desktop.nix
+    ../../common.nix
+  ];
+
+  home.packages = with pkgs; [
+    caddy
+    go_1_27
+    zola
+  ];
+}

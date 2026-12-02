@@ -9,6 +9,9 @@ elif [[ $(uname -s) == 'Linux' ]]; then
 	steelhead)
 		config="main-arm"
 		;;
+	lite)
+		config="lite"
+		;;
 	demo)
 		config="demo"
 		;;
