@@ -234,7 +234,7 @@ in
 
     globalConfig = {
       tools = {
-        "go" = "latest";
+        #  "go" = "latest";
         "nodejs" = "lts";
         "opentofu" = "latest";
         "rust" = "latest";
