@@ -16,7 +16,7 @@
 
       # templates
       ".sops.yaml".source = ./sops/.sops.yaml;
-      ".sops-work.yaml".source = ./sops/.sops-work.yaml;
+      # ".sops-work.yaml".source = ./sops/.sops-work.yaml;
     };
 
     packages = with pkgs; [
