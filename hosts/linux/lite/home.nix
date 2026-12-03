@@ -16,6 +16,21 @@
     ../../common.nix
   ];
 
+  programs.mise = {
+    enable = true;
+
+    globalConfig = {
+      tools = {
+        "go" = "latest";
+        "nodejs" = "lts";
+        "opentofu" = "latest";
+        "rust" = "latest";
+        "terraform" = "latest";
+        "uv" = "latest";
+      };
+    };
+  };
+
   home.packages = with pkgs; [
     caddy
     direnv
