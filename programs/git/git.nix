@@ -20,14 +20,17 @@
     };
 
     packages = with pkgs; [
-      gh
       git-cliff
       git-lfs
+      gitu
       git-who
-      glab
       pre-commit # for backward compatibility
       prek
       svu
+
+      # forges
+      gh
+      glab
       # tea
     ];
   };
