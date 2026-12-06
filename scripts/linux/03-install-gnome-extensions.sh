@@ -1,15 +1,10 @@
 #!/bin/bash
 
 # for browser install, just in case
-if [ -f /etc/os-release ]; then
-	# shellcheck disable=SC1091
-	source /etc/os-release
-
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-		sudo apt install -y gnome-browser-connector gnome-shell-extension-manager
-	elif [ "$ID" = "fedora-asahi-remix" ]; then
-		sudo dnf install -y gnome-browser-connector gnome-shell-extension-manager
-	fi
+if command -v apt >/dev/null 2>&1; then
+	sudo apt install -y gnome-browser-connector gnome-shell-extension-manager
+elif command -v dnf >/dev/null 2>&1; then
+	sudo dnf install -y gnome-browser-connector gnome-shell-extension-manager
 fi
 
 # cli installer

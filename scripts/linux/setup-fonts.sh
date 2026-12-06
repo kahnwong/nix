@@ -1,18 +1,14 @@
 #!/bin/bash
 
 # Thai fonts
-if [ -f /etc/os-release ]; then
-	# shellcheck disable=SC1091
-	source /etc/os-release
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-		sudo apt-get update
-		sudo apt-get install -y curl unzip fontconfig fonts-thai-tlwg
-	elif [ "$ID" = "fedora" ]; then
-		sudo dnf install -y curl unzip fontconfig thai-scalable-fonts
-	else
-		printf 'Unsupported OS: %s. Expected ubuntu, debian, linuxmint or fedora.\n' "$ID" >&2
-		exit 1
-	fi
+if command -v apt >/dev/null 2>&1; then
+	sudo apt-get update
+	sudo apt-get install -y curl unzip fontconfig fonts-thai-tlwg
+elif command -v dnf >/dev/null 2>&1; then
+	sudo dnf install -y curl unzip fontconfig thai-scalable-fonts
+else
+	printf 'Unsupported package manager: expected apt or dnf.\n' >&2
+	exit 1
 fi
 
 # Nerd Font

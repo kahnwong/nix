@@ -1,13 +1,8 @@
 #!/bin/bash
 
-if [ -f /etc/os-release ]; then
-	# shellcheck disable=SC1091
-	source /etc/os-release
+if command -v apt >/dev/null 2>&1; then
+	wget -q -O- https://raw.githubusercontent.com/bankjaneo/caprine/facebook-migrate/packages/deb/addRepo.sh | sudo bash
 
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-		wget -q -O- https://raw.githubusercontent.com/bankjaneo/caprine/facebook-migrate/packages/deb/addRepo.sh | sudo bash
-
-	elif [ "$ID" = "fedora-asahi-remix" ]; then
-		open https://github.com/bankjaneo/caprine/releases
-	fi
+elif command -v dnf >/dev/null 2>&1; then
+	open https://github.com/bankjaneo/caprine/releases
 fi

@@ -4,8 +4,7 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-
+	if command -v apt >/dev/null 2>&1 && [ "$ID" = "ubuntu" ]; then
 		# <https://docs.docker.com/engine/install/ubuntu/>
 
 		# Add Docker's official GPG key:
@@ -25,7 +24,7 @@ if [ -f /etc/os-release ]; then
 
 		sudo apt-get install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y
 
-	elif [ "$ID" = "fedora-asahi-remix" ]; then
+	elif command -v dnf >/dev/null 2>&1; then
 		sudo dnf config-manager addrepo --from-repofile https://download.docker.com/linux/fedora/docker-ce.repo
 
 		sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin -y

@@ -4,17 +4,13 @@ if [ -f /etc/os-release ]; then
 	# shellcheck disable=SC1091
 	source /etc/os-release
 
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
+	if command -v apt >/dev/null 2>&1; then
 		if [ "$ID" = "ubuntu" ]; then
 			sudo add-apt-repository ppa:linrunner/tlp
+			sudo apt update
 		fi
-		sudo apt update
 
-		if [ "$ID" = "ubuntu" ]; then
-			sudo apt install cpufrequtils tlp tlp-pd tlp-rdw -y
-		else
-			sudo apt install tlp -y
-		fi
+		sudo apt install tlp -y
 
 		case "$(uname -n)" in
 		redfin | inu | ika)
@@ -22,9 +18,6 @@ if [ -f /etc/os-release ]; then
 			;;
 		esac
 
-		if [ "$ID" = "ubuntu" ]; then
-			sudo systemctl enable --now tlp-pd.service
-		fi
 		sudo tlp start
 	fi
 fi

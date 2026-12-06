@@ -1,28 +1,5 @@
 #!/bin/bash
 
-### applications
-if [ -f /etc/os-release ]; then
-	# shellcheck disable=SC1091
-	source /etc/os-release
-
-	if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-		sudo apt install -y \
-			file-roller \
-			gnome-tweaks \
-			gparted \
-			mpv \
-			xclip
-
-	elif [ "$ID" = "fedora-asahi-remix" ]; then
-		sudo dnf install -y \
-			file-roller \
-			gnome-tweaks \
-			gparted \
-			mpv \
-			xclip
-	fi
-fi
-
 flatpak install -y flathub \
 	app.freelens.Freelens \
 	com.belmoussaoui.Decoder \
