@@ -54,3 +54,7 @@ cp ./programs/pi/notify-done.ts ~/.pi/agent/extensions/
 # ask
 mkdir -p ~/.config/ask
 sops -d ./programs/ask/config.sops.yaml >~/.config/ask/config.yaml
+
+# umamit
+mkdir -p ~/.config/umamit
+sops -d ./programs/umamit/config.sops.yaml >~/.config/umamit/config.yaml

@@ -7,7 +7,5 @@
     ../programs/habit-tracker/habit-tracker.nix
     ../programs/togodo/togodo.nix
     ../programs/topydo/topydo.nix
-    ../programs/umamit/umamit.nix
   ];
-
 }
