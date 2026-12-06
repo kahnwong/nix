@@ -47,7 +47,7 @@ printf '%s\n' "${GO_PACKAGES[@]}" |
 	xargs -n 1 -P "$GO_INSTALL_JOBS" bash -c '
       repo="$1"
       echo "--> Processing github.com/$repo..."
-      go install -ldflags="-s -w" "github.com/$repo@latest"
+      GOPROXY=direct go install -ldflags="-s -w" "github.com/$repo@latest"
     ' _
 
 echo "--> Done!"
