@@ -20,6 +20,7 @@ packages=(
 	gparted
 	mpv
 	wl-clipboard
+	papers
 )
 apt_packages=()
 dnf_packages=()
