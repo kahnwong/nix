@@ -100,7 +100,7 @@ let
 
   containerTools = with pkgs; [
     distrobox
-    hadolint
+    pkgs-stable.hadolint
   ];
 
   formattersAndLinters = with pkgs; [
