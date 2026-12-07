@@ -70,8 +70,11 @@ fi
 
 ## arm doesn't support official Discord client
 if [[ $(uname -m) == 'x86_64' ]]; then
-	open "https://discord.com/"
-elif [[ $(uname -m) == 'arm64' ]]; then
+	discord_deb=$(mktemp --suffix=.deb) || exit 1
+	trap 'rm -f -- "$discord_deb"' EXIT
+	curl -fL 'https://discord.com/api/download?platform=linux&format=deb' -o "$discord_deb" &&
+		sudo dpkg -i "$discord_deb"
+elif [[ $(uname -m) =~ ^(aarch64|arm64)$ ]]; then
 	flatpak install -y flathub \
 		dev.vencord.Vesktop
 fi
