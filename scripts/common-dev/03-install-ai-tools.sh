@@ -30,13 +30,3 @@ if [ -d "$HOME/.agents" ]; then git -C "$HOME/.agents" pull; else git clone git@
 npx skills add JetBrains/go-modern-guidelines -g -a pi
 npx skills add mattpocock/skills --skill grill-me -g -a pi
 npx skills add superradcompany/skills -g -a pi
-
-## web
-#npx skills add GoogleChrome/modern-web-guidance -a pi
-#npx skills add addyosmani/agent-skills --skill frontend-ui-engineering -a pi
-#npx skills add addyosmani/agent-skills --skill code-simplification -a pi
-#npx skills add addyosmani/agent-skills --skill security-and-hardening -a pi
-#npx skills add addyosmani/agent-skills --skill performance-optimization -a pi
-
-## android
-#android skills add --all
