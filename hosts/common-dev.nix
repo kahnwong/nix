@@ -153,6 +153,7 @@ let
   ];
 
   security = with pkgs; [
+    kingfisher
     osv-scanner
     syft
     zizmor

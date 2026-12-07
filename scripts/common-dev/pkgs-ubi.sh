@@ -8,7 +8,6 @@ UBI_PROJECTS=(
 	fawni/def
 	hardwood-hq/hardwood
 	mmcdole/kino
-	mongodb/kingfisher
 )
 
 if [[ "$(uname -s)" == Linux ]]; then
