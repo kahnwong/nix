@@ -13,6 +13,18 @@ if [ -f /etc/os-release ]; then
 	fi
 fi
 
+# drivers
+if [ -f /etc/os-release ]; then
+	# shellcheck disable=SC1091
+	source /etc/os-release
+	if [[ "$ID" == debian ]]; then
+		sudo sed -i 's/main$/main contrib non-free non-free-firmware/' /etc/apt/sources.list
+
+		sudo apt update && sudo apt install -y firmware-linux isenkram-cli
+		sudo isenkram-autoinstall-firmware
+	fi
+fi
+
 # applications
 packages=(
 	file-roller
