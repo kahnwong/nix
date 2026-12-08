@@ -19,21 +19,29 @@ fi
 if [[ $(uname -s) == 'Linux' ]]; then
 	echo "========== Installing build tools and other essentials =========="
 
-	if [ -f /etc/os-release ]; then
+	if command -v apt >/dev/null 2>&1; then
 		# shellcheck disable=SC1091
-		source /etc/os-release
-
-		if [ "$ID" = "ubuntu" ] || [ "$ID" = "debian" ] || [ "$ID" = "linuxmint" ]; then
-			sudo apt-get install make curl wget ntfs-3g python3.14-venv \
-				-y
-
-			# # disable snap
-			# sudo systemctl stop snapd
-			# sudo systemctl mask snapd
-
-		elif [ "$ID" = "fedora-asahi-remix" ]; then
-			sudo dnf install make curl wget ntfs-3g python3.12 -y
+		if [[ -r /etc/os-release ]] && source /etc/os-release && [[ "$ID" == debian ]]; then
+			sudo tee /etc/apt/sources.list.d/debian-backports.sources <<'EOF'
+Types: deb
+URIs: http://deb.debian.org/debian
+Suites: trixie-backports
+Components: main contrib non-free non-free-firmware
+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
+EOF
 		fi
+
+		sudo apt update
+		sudo apt install make curl wget ntfs-3g python3.14-venv \
+			-y
+
+		# # disable snap
+		# sudo systemctl stop snapd
+		# sudo systemctl mask snapd
+
+	elif command -v dnf >/dev/null 2>&1; then
+		sudo dnf update
+		sudo dnf install make curl wget ntfs-3g python3.12 -y
 	fi
 fi
 
