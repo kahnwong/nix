@@ -60,7 +60,7 @@ let
   ];
 
   node = with pkgs; [
-    yarn
+    yarn-berry
   ];
 
   python = with pkgs; [
