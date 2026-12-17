@@ -78,21 +78,6 @@ sudo apt remove firefox-snap-package-redirector 2>/dev/null || true
 
 sudo apt update
 sudo apt install -y curl gpg
-
-# Create the keyrings directory if it doesn't exist
-sudo install -d -m 0755 /etc/apt/keyrings
-
-# Download and install Mozilla's GPG signing key
-curl -fsSL https://packages.mozilla.org/apt/repo-signing-key.gpg | \
-    sudo gpg --dearmor -o /etc/apt/keyrings/packages.mozilla.org.asc
-
-# Verify the key fingerprint (should be: 35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3)
-gpg -n -q --import --import-options import-show /etc/apt/keyrings/packages.mozilla.org.asc | \
-    awk '/pub/{getline; gsub(/^ +| +$/, ""); print "Key fingerprint: " $0}'
-
-# Add the Mozilla APT repository
-echo "deb [signed-by=/etc/apt/keyrings/packages.mozilla.org.asc] https://packages.mozilla.org/apt mozilla main" | \
-    sudo tee /etc/apt/sources.list.d/mozilla.list
 ```
 
 ```bash
@@ -105,8 +90,7 @@ Pin-Priority: 1000
 ```
 
 ```bash
-sudo apt update
-sudo apt install firefox
+curl https://linux.firefox.com/ | sh
 ```
 
 ## uBlock Origin Blocklist
