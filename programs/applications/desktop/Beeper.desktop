@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Beeper
+GenericName=Beeper
+Exec=/usr/local/bin/beeper.AppImage
+StartupNotify=true
+Categories=Network;Chat;
+Icon=/home/kahnwong/.local/fleet/icons/beeper.svg
