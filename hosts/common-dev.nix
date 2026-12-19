@@ -177,6 +177,7 @@ let
     glow
     jnv
     jaq
+    jq # for backward compat
     visidata
     yq-go
   ];
