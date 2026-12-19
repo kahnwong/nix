@@ -8,8 +8,8 @@ set fish_escape_delay_ms 3000
 set -g fish_greeting
 
 # clipboard alias
-alias copy 'fish_clipboard_copy'
-alias paste 'fish_clipboard_paste'
+alias copy fish_clipboard_copy
+alias paste fish_clipboard_paste
 
 ####################
 # PATHS
@@ -82,6 +82,7 @@ zoxide init fish | source
 
 # alias
 alias cp="cpx"
+alias jq="jaq"
 alias tmux="zellij"
 alias tree="dust"
 alias vi="hx"
@@ -158,7 +159,7 @@ set -l completion_commands \
     umamit
 
 for cmd in $completion_commands
-    if command -v $cmd > /dev/null
+    if command -v $cmd >/dev/null
         $cmd completion fish | source
     end
 end

@@ -175,7 +175,7 @@ let
     fx
     glow
     jnv
-    jq
+    jaq
     visidata
     yq-go
   ];
