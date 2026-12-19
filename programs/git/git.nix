@@ -22,8 +22,8 @@
     packages = with pkgs; [
       git-cliff
       git-lfs
-      gitu
       git-who
+      gitui
       pre-commit # for backward compatibility
       prek
       svu
