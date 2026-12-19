@@ -150,6 +150,7 @@ let
     somo
     sshx
     whois
+    xh
   ];
 
   security = with pkgs; [
