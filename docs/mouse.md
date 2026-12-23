@@ -9,7 +9,7 @@ If you run into errors: <https://github.com/libratbag/libratbag/issues/981>
 
 ```bash
 sudo apt-get install meson ninja-build -y
-sudo apt-get install libudev-dev libevdev-dev libglib2.0-dev libjson-glib-dev libunistring-dev libsystemd-dev swig check valgrind python3-dev python3-evde
+sudo apt-get install libudev-dev libevdev-dev libglib2.0-dev libjson-glib-dev libunistring-dev libsystemd-dev swig check valgrind python3-dev python3-evdev
 
 git clone https://github.com/libratbag/libratbag.git
 cd libratbag
