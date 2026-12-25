@@ -31,5 +31,7 @@ fi
 
 lemonade backends install llamacpp:vulkan
 lemonade pull Bonsai-1.7B-gguf
+lemonade pull Gemma-4-E4B-it-GGUF
+lemonade pull Qwen3.5-4B-MTP-GGUF
 
 # web app: http://localhost:13305
