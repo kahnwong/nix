@@ -57,4 +57,22 @@
       inherit flox;
     };
   };
+
+  lite-arm = home-manager.lib.homeManagerConfiguration {
+    pkgs = import nixpkgs { system = "aarch64-linux"; };
+    modules = [
+      ./hosts/linux/lite/home.nix
+      {
+        home = {
+          username = "kahnwong";
+          homeDirectory = "/home/kahnwong";
+        };
+      }
+    ];
+    extraSpecialArgs = {
+      pkgs-stable = import nixpkgs-stable {
+        system = "aarch64-linux";
+      };
+    };
+  };
 }

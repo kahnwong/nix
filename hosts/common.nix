@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, pkgs-stable, ... }:
 
 let
   programImports = [
@@ -14,7 +14,9 @@ let
     curl
     eza
     fd
+    fzf
     gnutar
+    mcfly
     neovim
     ripgrep
     sd
@@ -23,6 +25,7 @@ let
     tmux # for stuff that don't support zellij
     tree
     unzip
+    yq-go
     zoxide
   ];
 
@@ -34,6 +37,11 @@ let
     viddy
     watch
     zenith
+  ];
+
+  databases = with pkgs; [
+    pkgs-stable.pgcli
+    sqlite
   ];
 
   disk = with pkgs; [
@@ -82,6 +90,15 @@ in
 
   home = {
     stateVersion = "25.11";
-    packages = cli ++ monitoring ++ disk ++ fetch ++ containers ++ downloaders ++ security ++ linuxOnly;
+    packages =
+      cli
+      ++ monitoring
+      ++ databases
+      ++ disk
+      ++ fetch
+      ++ containers
+      ++ downloaders
+      ++ security
+      ++ linuxOnly;
   };
 }

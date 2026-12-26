@@ -4,7 +4,7 @@
 }:
 {
   imports = [
-    ../../../programs/fish/fish-generic.nix
+    ../../../programs/fish/fish.nix
     ../../../programs/helix/helix.nix
     ../../../programs/pgconn/pgconn.nix
     ../../../programs/repo-switcher/repo-switcher.nix

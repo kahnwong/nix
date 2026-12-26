@@ -112,9 +112,7 @@ let
   database = with pkgs; [
     # atlas
     # mongodb-tools
-    pkgs-stable.pgcli
     postgresql_18
-    sqlite
   ];
 
   gcp = with pkgs; [
@@ -179,7 +177,6 @@ let
     jaq
     jq # for backward compat
     visidata
-    yq-go
   ];
 
   devUtils = with pkgs; [
@@ -202,11 +199,9 @@ let
     caligula
     charm-freeze
     ffmpeg
-    fzf
     imagemagick
     libqalculate
     magika-cli
-    mcfly
     numbat
     pop
     tldr

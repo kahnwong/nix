@@ -53,7 +53,7 @@ set PATH $PATH:/nix/var/nix/profiles/default/bin/
 # CONFIG: SHELL
 ####################
 # editor
-set -gx EDITOR nvim
+set -gx EDITOR hx
 
 # starship
 starship init fish | source
@@ -64,6 +64,33 @@ zoxide init fish | source
 # direnv
 direnv hook fish | source
 
+# mise
+mise activate fish | source
+
+# fzf
+export FZF_DEFAULT_COMMAND='find . \( -name node_modules -o -name .git -o -name cache -o -name dist \) -prune -o -print'
+
+function fcat
+    fd $argv | fzf | xargs echo | xargs bat $argv
+end
+
+function fvi
+    fd $argv | fzf | xargs echo | xargs hx
+end
+
+function fcd
+    cd $(fd --type d $argv | fzf)
+end
+
+function fsops
+    fd $argv[2] | grep ".sops" | fzf | xargs echo | xargs sops $argv[1]
+end
+
+function fsh
+    fd $argv | grep '\.sh$' | fzf | xargs echo | xargs bash
+end
+
+# misc
 function ls
     eza --icons -1 --group-directories-first $argv
 end
@@ -78,4 +105,4 @@ function tere
 end
 
 alias tmux="zellij"
-alias vi="nvim"
+alias vi="hx"

@@ -7,7 +7,7 @@ if [[ $(uname -s) == 'Darwin' ]]; then
 elif [[ $(uname -s) == 'Linux' ]]; then
 	case "${HOSTNAME:-$(hostname)}" in
 	steelhead)
-		config="main-arm"
+		config="lite-arm"
 		;;
 	ika)
 		config="lite"
