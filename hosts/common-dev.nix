@@ -28,9 +28,10 @@ let
     (lib.optionals (stdenv.hostPlatform.system != "aarch64-linux") [ android-cli ])
     ++ [
       android-tools
+      ktlint
       scrcpy
       sdkmanager
-      # flutter
+      # flutter - doesn't work for building linux app - need to install via mise instead
     ];
 
   bash = with pkgs; [
