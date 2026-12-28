@@ -24,6 +24,9 @@
       ".config/fish/functions/get_fish_secret.fish".source = ./functions/get_fish_secret.fish;
     };
 
-    packages = with pkgs; [ fish ];
+    packages = with pkgs; [
+      fish
+      carapace
+    ];
   };
 }

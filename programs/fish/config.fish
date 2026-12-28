@@ -80,6 +80,9 @@ starship init fish | source
 workmux completions fish | source
 zoxide init fish | source
 
+set -Ux CARAPACE_BRIDGES 'zsh,fish,bash,inshellisense'
+carapace _carapace | source
+
 # alias
 alias cp="cpx"
 alias jq="jaq"
