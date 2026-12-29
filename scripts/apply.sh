@@ -6,14 +6,20 @@ if [[ $(uname -s) == 'Darwin' ]]; then
 
 elif [[ $(uname -s) == 'Linux' ]]; then
 	case "${HOSTNAME:-$(hostname)}" in
+	# ---- lite ----
 	steelhead)
 		config="lite-arm"
 		;;
 	ika)
 		config="lite"
 		;;
+		# ---- demo ----
 	demo)
 		config="demo"
+		;;
+		# ---- main ----
+	pika)
+		config="main-server"
 		;;
 	*)
 		config="main"
