@@ -29,8 +29,8 @@ function r
             cd $path
         end
 
-        zellij --layout two_panes_vertical
-        # zellij --session $(zellij ls -s -n | tail -1) action new-tab --layout two_panes_vertical --cwd $path --name $(basename $path) > /dev/null
+        # zellij --layout two_panes_vertical
+        zellij --session $(zellij ls -s -n | tail -1) action new-tab --layout two_panes_vertical --cwd $path --name $(basename $path) > /dev/null
     end
 end
 
