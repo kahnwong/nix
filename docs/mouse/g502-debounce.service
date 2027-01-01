@@ -1,0 +1,17 @@
+[Unit]
+Description=Debounce Logitech G502 side buttons
+# Exclude the G502 from keyd before enabling this service.
+After=keyd.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/libexec/g502_debounce.py
+# Retry if the receiver is absent at boot or unplugged.
+Restart=on-failure
+RestartSec=10s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

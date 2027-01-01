@@ -25,3 +25,24 @@ sudo systemctl enable ratbagd.service
 
 flatpak install flathub org.freedesktop.Piper -y
 ```
+
+## G502 Forward/Backward Debouncing
+
+```bash
+./install.sh
+```
+
+If you have `keyd` active, it probably messes with the debouncing fix. You'll have to exclude the mouse from keyd:
+
+```bash
+sudo systemctl stop keyd g502-debounce
+sudo keyd monitor # for getting mouse device id
+```
+
+Then add it to keyd config:
+
+```bash
+[ids]
+*
+-xxxx:xxxx
+```
